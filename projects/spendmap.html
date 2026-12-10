@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendMap case study · Preatham Kare</title>
+  <meta name="description" content="How I designed and built SpendMap, a native Android expense tracker that reads Indian bank SMS entirely on the phone, with no internet permission.">
+  <meta name="theme-color" content="#0D1117">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://preathamkare.pages.dev/projects/spendmap.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SpendMap: an on-device UPI expense tracker">
+  <meta property="og:description" content="Case study by Preatham Kare.">
+  <meta property="og:image" content="https://preathamkare.pages.dev/assets/img/spendmap-home.jpg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">~/<span>preatham</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#credentials">Credentials</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:24px">
+    <div class="wrap article">
+      <div class="prompt"><span class="path">~/projects</span> $ cat spendmap.md</div>
+      <h1 style="font-size:clamp(36px,5.6vw,58px)">SpendMap: where your money goes, without your data leaving the phone</h1>
+      <p class="meta">Solo project · Native Android · Nov 2026 – present · In testing with selected users; Google Play release planned</p>
+      <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>WorkManager</li><li>ML Kit</li><li>JUnit</li><li>R8</li></ul>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="wrap article">
+      <div class="figure-row">
+        <div class="phone"><img src="/assets/img/spendmap-home.jpg" width="1080" height="2340" alt="Home screen: month total, today, week and year totals, recent payments (fictional data)."></div>
+        <div class="phone"><img src="/assets/img/spendmap-analytics.jpg" width="1080" height="2340" loading="lazy" alt="Analytics screen: category ring chart, weekly trend and top places (fictional data)."></div>
+        <div class="phone"><img src="/assets/img/spendmap-history.jpg" width="1080" height="2340" loading="lazy" alt="History screen: search, category filters, payments by day (fictional data)."></div>
+      </div>
+      <p class="caption">Illustrative screens. All names and amounts are fictional.</p>
+
+      <h2>The problem</h2>
+      <p>In India most everyday spending happens over UPI: many small payments, spread across several banks and payment apps. People usually know what they earn but not where it goes. Many expense trackers ask for bank logins, cloud accounts or show ads, and plenty of people are, rightly, uneasy about handing over their financial data.</p>
+
+      <h2>The idea</h2>
+      <p>Every UPI and card payment already produces an SMS from the bank. SpendMap reads those messages on the phone and turns them into a clean list of payments with names, categories and insights. There is no account, no bank login and no internet permission at all.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>SMS pipeline.</strong> Filters out OTPs, promotions and failed payments; extracts the amount, direction and payee; stores transactions in a Room database with duplicate detection. Messages are accepted only from bank sender IDs.</li>
+        <li><strong>Layered categorisation.</strong> The user's own corrections come first, then a ~7,600-entry merchant dataset (which I cleaned with a Python script), a word-boundary vocabulary of Indian shop types, and fuzzy matching.</li>
+        <li><strong>Accuracy rules.</strong> Own-account transfers and refunds are kept out of spending, AutoPay mandates are tracked separately until they charge, and foreign-currency spends wait for a rupee amount instead of guessing.</li>
+        <li><strong>Receipts.</strong> Sharing a UPI receipt to SpendMap reads it with on-device ML Kit OCR and matches it to the bank SMS by transaction reference, filling in the full payee name.</li>
+        <li><strong>Insights.</strong> Compose analytics (trends, categories, a spending heatmap) and scheduled insight notifications on the days the user chooses, private on the lock screen.</li>
+        <li><strong>Privacy by design.</strong> No network permission, app-private storage, excluded from backups and device transfers, and a plain-language disclosure before the SMS permission prompt.</li>
+      </ul>
+
+      <h2>Hard parts</h2>
+      <ul>
+        <li><strong>The amount, never the balance.</strong> Many messages contain two rupee figures. Every parser change is protected by regression tests built from realistic (anonymised) bank wording.</li>
+        <li><strong>The bank owns the name.</strong> A readable payee name is always shown as written; only unreadable identifiers become "Unknown".</li>
+        <li><strong>Release-only crash.</strong> R8 removed a constructor WorkManager needed at runtime. I caught it by testing the optimised build on a real phone and fixed it with a keep rule.</li>
+        <li><strong>A permission I didn't ask for.</strong> A library merged in internet access. I removed it in the manifest and verified the built APK with <code>aapt2</code>.</li>
+      </ul>
+
+      <h2>How I worked</h2>
+      <ul>
+        <li>Tests first for money logic: 291 JUnit tests, each recognition bug captured as a test with made-up data.</li>
+        <li>Real-device testing on release-optimised builds, in light and dark mode.</li>
+        <li>Design by side-by-side concepts for the logo, category icons and startup animation.</li>
+        <li>Release discipline: a security audit, privacy-compliance notes, a release checklist and a Google Play roadmap.</li>
+      </ul>
+
+      <h2>Status</h2>
+      <p>SpendMap is in testing with selected users. A Google Play release is planned; it is not on Google Play yet. The source code is private.</p>
+
+      <div class="actions" style="margin-top:36px">
+        <a class="btn primary" href="/#work">← Back to work</a>
+        <a class="btn" href="https://www.linkedin.com/in/preathamkare" rel="noopener">Talk to me on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Preatham Kare</span>
+    <span><a href="https://github.com/Preatham1" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/preathamkare" rel="noopener">LinkedIn</a><a href="/resume.html">Résumé</a></span>
+  </div>
+</footer>
+</body>
+</html>
