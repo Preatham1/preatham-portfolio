@@ -5,91 +5,161 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SpendMap case study · Preatham Kare</title>
   <meta name="description" content="How I designed and built SpendMap, a native Android expense tracker that reads Indian bank SMS entirely on the phone, with no internet permission.">
-  <meta name="theme-color" content="#0D1117">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://preathamkare.pages.dev/projects/spendmap.html">
+  <meta name="theme-color" content="#F5F3EF">
+  <link rel="icon" href="/assets/img/spendmap-icon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://preatham-portfolio.pages.dev/projects/spendmap">
   <meta property="og:type" content="article">
   <meta property="og:title" content="SpendMap: an on-device UPI expense tracker">
   <meta property="og:description" content="Case study by Preatham Kare.">
-  <meta property="og:image" content="https://preathamkare.pages.dev/assets/img/spendmap-home.jpg">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <meta property="og:image" content="https://preatham-portfolio.pages.dev/assets/img/spendmap-home.jpg">
+  <!-- Design: "Quiet Studio" (assets/css/quiet.css), the SpendMap / EbenByte look. The rest of the portfolio is "Engineer". -->
+  <link rel="stylesheet" href="/assets/css/quiet.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/">~/<span>preatham</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <a class="back" href="/#spendmap"><span class="arrow" aria-hidden="true">←</span><span>Preatham Kare<span class="label-long"> · Portfolio</span></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Sections">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/#work" aria-current="page">Work</a>
-      <a href="/#experience">Experience</a>
-      <a href="/#skills">Skills</a>
-      <a href="/#credentials">Credentials</a>
-      <a href="/#contact">Contact</a>
+    <nav class="nav" id="site-nav" aria-label="Case study sections">
+      <a href="#problem">Problem</a>
+      <a href="#built">What I built</a>
+      <a href="#hard-parts">Hard parts</a>
+      <a href="#process">How I worked</a>
+      <a href="#status">Status</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" style="padding-bottom:24px">
-    <div class="wrap article">
-      <div class="prompt"><span class="path">~/projects</span> $ cat spendmap.md</div>
-      <h1 style="font-size:clamp(36px,5.6vw,58px)">SpendMap: where your money goes, without your data leaving the phone</h1>
-      <p class="meta">Solo project · Native Android · Nov 2026 – present · In testing with selected users; Google Play release planned</p>
-      <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>WorkManager</li><li>ML Kit</li><li>JUnit</li><li>R8</li></ul>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <img class="app-icon reveal" src="/assets/img/spendmap-icon.svg" alt="SpendMap app icon" width="72" height="72">
+      <span class="eyebrow reveal">Case study · SpendMap: UPI Expense Tracker</span>
+      <h1 class="reveal">Where your money goes, without your data leaving the phone.</h1>
+      <p class="lead reveal">A native Android app that reads the bank SMS already on your phone and turns them into a clear, categorised picture of your spending. No account, no bank login, no internet permission.</p>
+      <ul class="pills reveal" aria-label="Project facts">
+        <li class="pill solo"><span class="dot"></span>Solo project</li>
+        <li class="pill">Native Android</li>
+        <li class="pill">Nov 2026 – present</li>
+        <li class="pill"><span class="dot"></span>In testing with selected users · Google Play release planned</li>
+      </ul>
     </div>
   </section>
 
-  <section style="padding-top:8px">
-    <div class="wrap article">
-      <div class="figure-row">
-        <div class="phone"><img src="/assets/img/spendmap-home.jpg" width="1080" height="2340" alt="Home screen: month total, today, week and year totals, recent payments (fictional data)."></div>
-        <div class="phone"><img src="/assets/img/spendmap-analytics.jpg" width="1080" height="2340" loading="lazy" alt="Analytics screen: category ring chart, weekly trend and top places (fictional data)."></div>
-        <div class="phone"><img src="/assets/img/spendmap-history.jpg" width="1080" height="2340" loading="lazy" alt="History screen: search, category filters, payments by day (fictional data)."></div>
+  <!-- Screens -->
+  <section aria-label="Screens" style="padding-top:40px">
+    <div class="wrap">
+      <div class="screens">
+        <figure class="reveal"><div class="phone"><img src="/assets/img/spendmap-home.jpg" width="1080" height="2340" alt="Home screen: month total, today, week and year totals, recent payments (fictional data)."></div><figcaption>Home</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="/assets/img/spendmap-analytics.jpg" width="1080" height="2340" loading="lazy" alt="Analytics screen: category ring chart, weekly trend and top places (fictional data)."></div><figcaption>Analytics</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="/assets/img/spendmap-history.jpg" width="1080" height="2340" loading="lazy" alt="History screen: search, category filters, payments by day (fictional data)."></div><figcaption>History</figcaption></figure>
       </div>
-      <p class="caption">Illustrative screens. All names and amounts are fictional.</p>
+      <p class="note">Illustrative screens. All names and amounts are fictional.</p>
+    </div>
+  </section>
 
-      <h2>The problem</h2>
-      <p>In India most everyday spending happens over UPI: many small payments, spread across several banks and payment apps. People usually know what they earn but not where it goes. Many expense trackers ask for bank logins, cloud accounts or show ads, and plenty of people are, rightly, uneasy about handing over their financial data.</p>
+  <!-- Facts -->
+  <section aria-label="At a glance" style="padding:24px 0 8px">
+    <div class="wrap">
+      <dl class="facts reveal">
+        <div><dt>Role</dt><dd>Solo developer and designer</dd></div>
+        <div><dt>Platform</dt><dd>Android 10+, Kotlin</dd></div>
+        <div><dt>Quality</dt><dd>291 JUnit tests</dd></div>
+        <div><dt>Privacy</dt><dd>No network permission</dd></div>
+      </dl>
+    </div>
+  </section>
 
-      <h2>The idea</h2>
-      <p>Every UPI and card payment already produces an SMS from the bank. SpendMap reads those messages on the phone and turns them into a clean list of payments with names, categories and insights. There is no account, no bank login and no internet permission at all.</p>
+  <!-- Problem / idea -->
+  <section id="problem" aria-labelledby="problem-title">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">The problem</span>
+        <h2 id="problem-title">Many small payments, no clear picture</h2>
+        <p class="body-text">In India most everyday spending happens over UPI: many small payments, spread across several banks and payment apps. People usually know what they earn but not where it goes. Many expense trackers ask for bank logins, cloud accounts or show ads, and plenty of people are, rightly, uneasy about handing over their financial data.</p>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">The idea</span>
+        <h2>The bank already sends the data</h2>
+        <p class="body-text">Every UPI and card payment already produces an SMS from the bank. SpendMap reads those messages on the phone and turns them into a clean list of payments with names, categories and insights. There is no account, no bank login and no internet permission at all.</p>
+      </div>
+    </div>
+  </section>
 
-      <h2>What I built</h2>
-      <ul>
-        <li><strong>SMS pipeline.</strong> Filters out OTPs, promotions and failed payments; extracts the amount, direction and payee; stores transactions in a Room database with duplicate detection. Messages are accepted only from bank sender IDs.</li>
-        <li><strong>Layered categorisation.</strong> The user's own corrections come first, then a ~7,600-entry merchant dataset (which I cleaned with a Python script), a word-boundary vocabulary of Indian shop types, and fuzzy matching.</li>
-        <li><strong>Accuracy rules.</strong> Own-account transfers and refunds are kept out of spending, AutoPay mandates are tracked separately until they charge, and foreign-currency spends wait for a rupee amount instead of guessing.</li>
-        <li><strong>Receipts.</strong> Sharing a UPI receipt to SpendMap reads it with on-device ML Kit OCR and matches it to the bank SMS by transaction reference, filling in the full payee name.</li>
-        <li><strong>Insights.</strong> Compose analytics (trends, categories, a spending heatmap) and scheduled insight notifications on the days the user chooses, private on the lock screen.</li>
-        <li><strong>Privacy by design.</strong> No network permission, app-private storage, excluded from backups and device transfers, and a plain-language disclosure before the SMS permission prompt.</li>
+  <!-- What I built -->
+  <section id="built" aria-labelledby="built-title" style="padding-top:24px">
+    <div class="wrap">
+      <span class="eyebrow">What I built</span>
+      <h2 class="section-title" id="built-title">Six parts that work together on the phone</h2>
+      <div class="grid-3">
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 10h8"/></svg></div>
+          <h3>SMS pipeline</h3><p>Filters out OTPs, promotions and failed payments; extracts the amount, direction and payee; stores transactions in a Room database with duplicate detection. Messages are accepted only from bank sender IDs.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div>
+          <h3>Layered categorisation</h3><p>The user's own corrections come first, then a ~7,600-entry merchant dataset (which I cleaned with a Python script), a word-boundary vocabulary of Indian shop types, and fuzzy matching.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg></div>
+          <h3>Accuracy rules</h3><p>Own-account transfers and refunds are kept out of spending, AutoPay mandates are tracked separately until they charge, and foreign-currency spends wait for a rupee amount instead of guessing.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+          <h3>Receipts</h3><p>Sharing a UPI receipt to SpendMap reads it with on-device ML Kit OCR and matches it to the bank SMS by transaction reference, filling in the full payee name.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Insights</h3><p>Compose analytics (trends, categories, a spending heatmap) and scheduled insight notifications on the days the user chooses, private on the lock screen.</p></div>
+        <div class="card feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Privacy by design</h3><p>No network permission, app-private storage, excluded from backups and device transfers, and a plain-language disclosure before the SMS permission prompt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hard parts -->
+  <section id="hard-parts" aria-labelledby="hard-title">
+    <div class="wrap">
+      <span class="eyebrow">Engineering challenges</span>
+      <h2 class="section-title" id="hard-title">The hard parts</h2>
+      <div class="grid-2">
+        <div class="card challenge reveal"><span class="num">01</span><h3>The amount, never the balance</h3><p>Many bank messages contain two rupee figures: what you paid and what's left. The parser learns which is which across many bank formats, and every parser change is protected by regression tests built from realistic, anonymised bank wording.</p></div>
+        <div class="card challenge reveal"><span class="num">02</span><h3>The bank owns the name</h3><p>Payees arrive as clean shop names, people's names or cryptic UPI handles. A readable payee name is always shown as written; only unreadable identifiers become "Unknown".</p></div>
+        <div class="card challenge reveal"><span class="num">03</span><h3>Money that never left</h3><p>A transfer between your own accounts produces a debit and a credit. SpendMap pairs them so it isn't counted as spending, and keeps refunds out of income.</p></div>
+        <div class="card challenge reveal"><span class="num">04</span><h3>Fake "credited" messages</h3><p>Anyone can send an SMS. Real Indian bank alerts come from registered sender IDs, so messages from ordinary mobile numbers are refused, which blocks a common scam pattern.</p></div>
+        <div class="card challenge reveal"><span class="num">05</span><h3>A crash only release builds had</h3><p>R8 optimisation removed a constructor that WorkManager needed at runtime. I caught it by testing the optimised build on a real phone and fixed it with a keep rule.</p></div>
+        <div class="card challenge reveal"><span class="num">06</span><h3>A permission I didn't ask for</h3><p>A library merged internet access into the app. I removed it in the manifest and verified the built APK with <code>aapt2</code>: SpendMap cannot send data anywhere.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap narrow">
+      <span class="eyebrow">How I worked</span>
+      <h2 class="section-title" id="process-title">Discipline over shortcuts</h2>
+      <ol class="steps">
+        <li class="reveal"><span class="n">01</span><div><b>Tests first for money logic</b><span>291 JUnit tests; each recognition bug captured as a test with made-up data before the fix.</span></div></li>
+        <li class="reveal"><span class="n">02</span><div><b>Real devices, release builds</b><span>Testing the R8-optimised build on real phones, in light and dark mode.</span></div></li>
+        <li class="reveal"><span class="n">03</span><div><b>Design by concepts</b><span>Side-by-side concepts for the logo, category icons and the startup animation before choosing one.</span></div></li>
+        <li class="reveal"><span class="n">04</span><div><b>Release discipline</b><span>A security audit, privacy-compliance notes, a release checklist and a Google Play roadmap.</span></div></li>
+      </ol>
+      <ul class="stack" aria-label="Technologies">
+        <li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>Room</li><li>Coroutines</li><li>WorkManager</li><li>ML Kit</li><li>JUnit</li><li>R8</li>
       </ul>
+    </div>
+  </section>
 
-      <h2>Hard parts</h2>
-      <ul>
-        <li><strong>The amount, never the balance.</strong> Many messages contain two rupee figures. Every parser change is protected by regression tests built from realistic (anonymised) bank wording.</li>
-        <li><strong>The bank owns the name.</strong> A readable payee name is always shown as written; only unreadable identifiers become "Unknown".</li>
-        <li><strong>Release-only crash.</strong> R8 removed a constructor WorkManager needed at runtime. I caught it by testing the optimised build on a real phone and fixed it with a keep rule.</li>
-        <li><strong>A permission I didn't ask for.</strong> A library merged in internet access. I removed it in the manifest and verified the built APK with <code>aapt2</code>.</li>
-      </ul>
-
-      <h2>How I worked</h2>
-      <ul>
-        <li>Tests first for money logic: 291 JUnit tests, each recognition bug captured as a test with made-up data.</li>
-        <li>Real-device testing on release-optimised builds, in light and dark mode.</li>
-        <li>Design by side-by-side concepts for the logo, category icons and startup animation.</li>
-        <li>Release discipline: a security audit, privacy-compliance notes, a release checklist and a Google Play roadmap.</li>
-      </ul>
-
-      <h2>Status</h2>
-      <p>SpendMap is in testing with selected users. A Google Play release is planned; it is not on Google Play yet. The source code is private.</p>
-
-      <div class="actions" style="margin-top:36px">
-        <a class="btn primary" href="/#work">← Back to work</a>
-        <a class="btn" href="https://www.linkedin.com/in/preathamkare" rel="noopener">Talk to me on LinkedIn</a>
+  <!-- Status -->
+  <section id="status" aria-labelledby="status-title" style="padding-top:24px">
+    <div class="wrap narrow">
+      <div class="card status reveal">
+        <img class="app-icon" src="/assets/img/spendmap-icon.svg" alt="" width="64" height="64">
+        <div>
+          <h2 id="status-title">Status</h2>
+          <p>SpendMap is in testing with selected users. A Google Play release is planned; it is not on Google Play yet. The source code is private.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/#spendmap">← Back to portfolio</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/preathamkare" rel="noopener">Talk to me on LinkedIn</a>
+        <a class="btn ghost" href="mailto:preathamchowdarykare@gmail.com">Email me</a>
       </div>
     </div>
   </section>
@@ -98,7 +168,12 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© <span id="year">2026</span> Preatham Kare</span>
-    <span><a href="https://github.com/Preatham1" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/preathamkare" rel="noopener">LinkedIn</a><a href="/resume.html">Résumé</a></span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/resume.html">Résumé</a>
+      <a href="https://github.com/Preatham1" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/preathamkare" rel="noopener">LinkedIn</a>
+    </nav>
   </div>
 </footer>
 </body>

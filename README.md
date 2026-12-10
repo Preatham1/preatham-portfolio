@@ -1,6 +1,6 @@
 # Preatham Kare: portfolio website
 
-Live: https://preathamkare.pages.dev (Cloudflare Pages, free plan)
+Live: https://preatham-portfolio.pages.dev (Cloudflare Pages, free plan)
 
 Plain HTML, CSS and a little JavaScript. No build step, no cookies, no analytics, no external scripts or fonts.
 
