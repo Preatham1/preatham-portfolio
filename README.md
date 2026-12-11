@@ -2,6 +2,8 @@
 
 Live: https://preathamkare.pages.dev (Cloudflare Pages, free plan)
 
+**New here? Read [PORTFOLIO_EDITING_GUIDE.md](PORTFOLIO_EDITING_GUIDE.md)**: which file to edit for every kind of change, and how to publish.
+
 Plain HTML, CSS and a little JavaScript. No build step, no cookies, no analytics, no external scripts or fonts.
 
 | File | What it is |
